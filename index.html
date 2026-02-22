@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OUOU | Fotografia Contemporanea</title>
+    <style>
+        /* 基础重置与全局样式 - 极致极简 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 导航栏 - 完全融入式高级设计 */
+        .navigation {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 4vw 6vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            color: #fff;
+            transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        /* 滚动时导航栏样式变化 */
+        .navigation.scrolled {
+            background-color: rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2vw 6vw;
+        }
+
+        .nav-logo {
+            font-size: 1.1vw;
+            letter-spacing: 0.2em;
+            text-transform: lowercase;
+            font-weight: 200;
+            opacity: 0.8;
+            transition: opacity 0.4s ease;
+        }
+
+        .navigation:hover .nav-logo {
+            opacity: 1;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 5vw;
+        }
+
+        .nav-item {
+            font-size: 0.9vw;
+            letter-spacing: 0.4em;
+            text-transform: lowercase;
+            font-weight: 200;
+            position: relative;
+            opacity: 0.8;
+            transition: opacity 0.4s ease;
+            cursor: pointer;
+        }
+
+        .navigation:hover .nav-item {
+            opacity: 1;
+        }
+
+        /* 超极简hover效果 - 仅底部细线条 */
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -0.3vw;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0.3px;
+            background-color: #fff;
+            transition: width 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .nav-item:hover::after {
+            width: 80%;
+        }
+
+        /* 首页Hero区 - 沉浸式极简视觉 */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(5%) contrast(105%) brightness(90%);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: #fff;
+            padding: 0 5vw;
+            width: 100%;
+        }
+
+        .hero-main-title {
+            font-size: 4.5vw;
+            font-weight: 200;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 2.5vw;
+            line-height: 1.1;
+            opacity: 0.95;
+        }
+
+        .hero-sub-title {
+            font-size: 1.1vw;
+            letter-spacing: 0.5em;
+            text-transform: lowercase;
+            font-weight: 200;
+            opacity: 0.85;
+            margin-bottom: 8vw;
+        }
+
+        .hero-text-block {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1vw;
+            font-weight: 200;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            opacity: 0.8;
+        }
+
+        .hero-text-block p {
+            margin-bottom: 1.2vw;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 5vw;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1.8vw;
+            height: 3vw;
+            border: 0.3px solid rgba(255,255,255,0.6);
+            border-radius: 1vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7;
+            transition: all 0.4s ease;
+        }
+
+        .scroll-down:hover {
+            opacity: 1;
+            border-color: #fff;
+        }
+
+        .scroll-dot {
+            width: 0.25vw;
+            height: 0.25vw;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: scrollAnimation 2.5s infinite ease-in-out;
+        }
+
+        @keyframes scrollAnimation {
+            0% { transform: translateY(-0.5vw); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(0.5vw); opacity: 0; }
+        }
+
+        /* 作品区 - 美术馆级网格布局 */
+        .gallery-section {
+            padding: 12vw 6vw 8vw;
+            width: 100%;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(220px, auto);
+            gap: 1.8vw;
+            width: 100%;
+        }
+
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.7s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+            filter: grayscale(3%) brightness(98%);
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.02);
+            filter: grayscale(0%) brightness(100%);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 2.5vw;
+            left: 2.5vw;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            mix-blend-mode: difference;
+            font-size: 0.9vw;
+            letter-spacing: 0.2em;
+            text-transform: lowercase;
+            font-weight: 200;
+        }
+
+        .gallery-card:hover .gallery-caption {
+            opacity: 1;
+        }
+
+        /* 美术馆级不规则网格 - 新增第15张布局 */
+        .card-1 { grid-column: 1 / span 6; grid-row: 1 / span 4; }
+        .card-2 { grid-column: 7 / span 3; grid-row: 1 / span 3; }
+        .card-3 { grid-column: 10 / span 3; grid-row: 1 / span 5; }
+        .card-4 { grid-column: 1 / span 4; grid-row: 5 / span 3; }
+        .card-5 { grid-column: 5 / span 5; grid-row: 4 / span 5; }
+        .card-6 { grid-column: 10 / span 3; grid-row: 6 / span 4; }
+        .card-7 { grid-column: 1 / span 4; grid-row: 8 / span 4; }
+        .card-8 { grid-column: 5 / span 2; grid-row: 9 / span 3; }
+        .card-9 { grid-column: 7 / span 3; grid-row: 9 / span 4; }
+        .card-10 { grid-column: 10 / span 3; grid-row: 10 / span 3; }
+        
+        /* 11-15张图片布局 - 优化适配新增的第15张 */
+        .card-11 { grid-column: 1 / span 3; grid-row: 12 / span 4; }
+        .card-12 { grid-column: 4 / span 4; grid-row: 12 / span 3; }
+        .card-13 { grid-column: 8 / span 2; grid-row: 12 / span 4; }
+        .card-14 { grid-column: 10 / span 3; grid-row: 12 / span 3; }
+        .card-15 { grid-column: 4 / span 5; grid-row: 15 / span 4; } /* 新增第15张布局 */
+
+        /* 关于页 - 高级双栏布局设计 */
+        .about-section {
+            padding: 12vw 6vw 18vw;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 4vw;
+            align-items: center;
+        }
+
+        /* 个人照片区域 */
+        .about-image-container {
+            grid-column: 1 / span 5;
+            position: relative;
+            height: 85vh;
+            overflow: hidden;
+            box-shadow: 0 1vw 3vw rgba(0,0,0,0.08);
+        }
+
+        .about-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(8%) brightness(95%) contrast(105%);
+            transition: transform 1.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .about-image-container:hover .about-image {
+            transform: scale(1.015);
+        }
+
+        /* 个人信息文本区域 */
+        .about-content {
+            grid-column: 7 / span 6;
+            padding: 2vw 0;
+        }
+
+        .about-title {
+            font-size: 2.8vw;
+            font-weight: 200;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: #222;
+            margin-bottom: 4vw;
+            position: relative;
+            padding-bottom: 1.5vw;
+        }
+
+        .about-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 8vw;
+            height: 0.5px;
+            background-color: #333;
+            opacity: 0.6;
+        }
+
+        .personal-details {
+            font-size: 1.05vw;
+            line-height: 2.4;
+            letter-spacing: 0.1em;
+            font-weight: 200;
+            color: #444;
+            margin-bottom: 4.5vw;
+            border-left: 0.5px solid rgba(0,0,0,0.15);
+            padding-left: 2vw;
+        }
+
+        .personal-details p {
+            margin-bottom: 1.2vw;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .personal-details p strong {
+            font-weight: 300;
+            color: #222;
+            min-width: 120px;
+        }
+
+        .art-statement {
+            font-size: 1.15vw;
+            line-height: 2.1;
+            letter-spacing: 0.06em;
+            font-weight: 200;
+            color: #555;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        /* 模态框 - 高级查看体验 */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.98);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 4vw;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .image-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-image {
+            max-width: 92%;
+            max-height: 92%;
+            object-fit: contain;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 4vw;
+            right: 6vw;
+            color: #fff;
+            font-size: 1.8vw;
+            cursor: pointer;
+            font-weight: 100;
+            opacity: 0.7;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-close:hover {
+            opacity: 1;
+        }
+
+        /* 响应式适配 - 保持高级感 */
+        @media (max-width: 768px) {
+            .navigation {
+                padding: 6vw 5vw;
+            }
+            
+            .navigation.scrolled {
+                padding: 4vw 5vw;
+            }
+
+            .nav-logo { font-size: 2.8vw; }
+            .nav-menu { gap: 8vw; }
+            .nav-item { 
+                font-size: 2.2vw;
+                letter-spacing: 0.3em;
+            }
+            
+            .nav-item::after {
+                height: 0.5px;
+                bottom: -0.5vw;
+            }
+
+            .hero-main-title { 
+                font-size: 7vw;
+                letter-spacing: 0.2em;
+            }
+            .hero-sub-title { 
+                font-size: 2.2vw;
+                margin-bottom: 12vw;
+            }
+            .hero-text-block {
+                font-size: 2.2vw;
+                width: 90%;
+            }
+            
+            .scroll-down {
+                width: 4vw;
+                height: 7vw;
+            }
+            .scroll-dot {
+                width: 0.8vw;
+                height: 0.8vw;
+            }
+
+            .gallery-section {
+                padding: 15vw 5vw 8vw;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3vw;
+            }
+            
+            .gallery-card {
+                grid-column: span 2 !important;
+                grid-row: auto !important;
+            }
+            
+            .gallery-caption {
+                font-size: 2.5vw;
+                bottom: 3vw;
+                left: 3vw;
+            }
+
+            /* 响应式关于页布局 */
+            .about-section {
+                padding: 15vw 5vw 15vw;
+                grid-template-columns: 1fr;
+                gap: 6vw;
+            }
+            
+            .about-image-container {
+                grid-column: 1;
+                height: 60vh;
+            }
+            
+            .about-content {
+                grid-column: 1;
+                padding: 0 3vw;
+            }
+            
+            .about-title {
+                font-size: 6vw;
+                margin-bottom: 6vw;
+                padding-bottom: 3vw;
+            }
+            
+            .about-title::after {
+                width: 20vw;
+            }
+            
+            .personal-details {
+                font-size: 3vw;
+                line-height: 2.2;
+                padding-left: 3vw;
+                margin-bottom: 6vw;
+                border-left-width: 1px;
+            }
+            
+            .personal-details p {
+                flex-direction: column;
+                margin-bottom: 2vw;
+            }
+            
+            .personal-details p strong {
+                margin-bottom: 0.5vw;
+            }
+            
+            .art-statement {
+                font-size: 3.2vw;
+                line-height: 2;
+            }
+
+            .modal-close {
+                font-size: 5vw;
+                top: 5vw;
+                right: 5vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 - 完全融入式设计（意大利文） -->
+    <div class="navigation" id="mainNav">
+        <div class="nav-logo">ouou</div>
+        <div class="nav-menu">
+            <div class="nav-item" onclick="scrollToSection('gallery-section')">opere</div>
+            <div class="nav-item" onclick="scrollToSection('about-section')">chi sono</div>
+        </div>
+    </div>
+
+    <!-- 首页Hero区 - 替换为和前10张同格式的字节CDN链接 -->
+    <section class="hero">
+        <div class="hero-background">
+            <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/8d77f05c536f4a14b706ec321af372ad.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=R3rUMDhCJKjrxQZTs3ySANsAbJQ%3D" alt="Background">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-main-title">CORPO E IDENTITÀ</h1>
+            <p class="hero-sub-title">Milano • 2025</p>
+            <div class="hero-text-block">
+                <p>Accogliere le emozioni significa accettare se stessi, con i limiti, i sogni e le fragilità.</p>
+                <p>Non bisogna nascondere le lacrime per sembrare forti, né reprimere la gioia per non apparire troppo vulnerabili.</p>
+                <p>La vera forza non è non sentire, ma sentire profondamente e continuare a camminare.</p>
+            </div>
+        </div>
+        <div class="scroll-down" onclick="scrollToSection('gallery-section')">
+            <div class="scroll-dot"></div>
+        </div>
+    </section>
+
+    <!-- 作品区 - 所有图片统一为字节CDN格式链接 -->
+    <section id="gallery-section" class="gallery-section">
+        <div class="gallery-grid">
+            <!-- 前10张作品（保留原有可访问的字节CDN链接） -->
+            <div class="gallery-card card-1" onclick="openImageModal('https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/b011d44ee7b84e148ef3912b385ddc47.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=j%2FQMdE%2F%2BjC1Ie6G%2FfiBLkkkPP3Q%3D')">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/b011d44ee7b84e148ef3912b385ddc47.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=j%2FQMdE%2F%2BjC1Ie6G%2FfiBLkkkPP3Q%3D" alt="Opera 1">
+                <div class="gallery-caption">Opera 01</div>
+            </div>
+            <div class="gallery-card card-2" onclick="openImageModal('https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/dd2634a1e8f04ee19bc8ec79bba26c3d.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=Y0HYNhtuHs789r180YviTHrk9ZI%3D')">
+                <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/dd2634a1e8f04ee19bc8ec79bba26c3d.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=Y0HYNhtuHs789r180YviTHrk9ZI%3D" alt="Opera 2">
+                <div class="gallery-caption">Opera 02</div>
+            </div>
+            <div class="gallery-card card-3" onclick="openImageModal('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/8c98da90b14b4808b58241d9203a7f82.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=XgCiGp3yEqKmUA2jYUtMnbTEBrs%3D')">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/8c98da90b14b4808b58241d9203a7f82.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=XgCiGp3yEqKmUA2jYUtMnbTEBrs%3D" alt="Opera 3">
+                <div class="gallery-caption">Opera 03</div>
+            </div>
+            <div class="gallery-card card-4" onclick="openImageModal('https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/c1136cdd7c16452686265488c80e5dd7.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=nPqKyLWw6KSFOC%2F4Bf6ss1yvVio%3D')">
+                <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/c1136cdd7c16452686265488c80e5dd7.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=nPqKyLWw6KSFOC%2F4Bf6ss1yvVio%3D" alt="Opera 4">
+                <div class="gallery-caption">Opera 04</div>
+            </div>
+            <div class="gallery-card card-5" onclick="openImageModal('https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/cf7bb22cbbb2425ca6b04fd685d5f864.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=pXwGTkv%2FSdAYtFrWNgxdagEC%2FMo%3D')">
+                <img src="https://p11-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/cf7bb22cbbb2425ca6b04fd685d5f864.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=pXwGTkv%2FSdAYtFrWNgxdagEC%2FMo%3D" alt="Opera 5">
+                <div class="gallery-caption">Opera 05</div>
+            </div>
+            <div class="gallery-card card-6" onclick="openImageModal('https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/4eedaa5caeea42089773584794d12ac0.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=esZUCJ32%2FVJyyyJOOZVTs3JukS4%3D')">
+                <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/4eedaa5caeea42089773584794d12ac0.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=esZUCJ32%2FVJyyyJOOZVTs3JukS4%3D" alt="Opera 6">
+                <div class="gallery-caption">Opera 06</div>
+            </div>
+            <div class="gallery-card card-7" onclick="openImageModal('https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/90dc530c637e4bc6a2f790dc2fb080a0.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=sN8ZdGGLg6AweXBFMkDQ8NcdmOg%3D')">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/90dc530c637e4bc6a2f790dc2fb080a0.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=sN8ZdGGLg6AweXBFMkDQ8NcdmOg%3D" alt="Opera 7">
+                <div class="gallery-caption">Opera 07</div>
+            </div>
+            <div class="gallery-card card-8" onclick="openImageModal('https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a0c182e63d1143cdb9937e05ddca257c.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=n8gVcLppcTmVf%2FyLp%2FisbE1kulc%3D')">
+                <img src="https://p6-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a0c182e63d1143cdb9937e05ddca257c.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=n8gVcLppcTmVf%2FyLp%2FisbE1kulc%3D" alt="Opera 8">
+                <div class="gallery-caption">Opera 08</div>
+            </div>
+            <div class="gallery-card card-9" onclick="openImageModal('https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/25c835749d4e4d6cbe85a64276773113.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=cf6pSOQdtpU9rjMZ6o4UqE4yGGU%3D')">
+                <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/25c835749d4e4d6cbe85a64276773113.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=cf6pSOQdtpU9rjMZ6o4UqE4yGGU%3D" alt="Opera 9">
+                <div class="gallery-caption">Opera 09</div>
+            </div>
+            <div class="gallery-card card-10" onclick="openImageModal('https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/ade5ed96f5f04ebb84cb9db92f6ca3f9.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=1l0QtuwFeQ9tuNjz6wws%2Fa3GgpU%3D')">
+                <img src="https://p26-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/ade5ed96f5f04ebb84cb9db92f6ca3f9.JPG~tplv-a9rns2rl98-image.png?lk3s=8e244e95&rcl=202602211531150785BFD4A2C71E8280C0&rrcfp=dafada99&x-expires=2087883075&x-signature=1l0QtuwFeQ9tuNjz6wws%2Fa3GgpU%3D" alt="Opera 10">
+                <div class="gallery-caption">Opera 10</div>
+            </div>
+            
+            <!-- 11-15张作品 - 全部替换为和前10张同格式的字节CDN链接 -->
+            <div class="gallery-card card-11" onclick="openImageModal('https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/fb01e712c26c4d7d8999cae71164d65e.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=BooaU7UUlH8LuRA6L4iNrlAFvwU%3D')">
+                <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/fb01e712c26c4d7d8999cae71164d65e.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=BooaU7UUlH8LuRA6L4iNrlAFvwU%3D" alt="Opera 11">
+                <div class="gallery-caption">Opera 11</div>
+            </div>
+            <div class="gallery-card card-12" onclick="openImageModal('https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/5ec5069e3baa409aa73e3ccc107daaa6.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=dS1nPIX%2F7XeWDQOrm3Aqcayrehg%3D')">
+                <img src="https://p26-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/5ec5069e3baa409aa73e3ccc107daaa6.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=dS1nPIX%2F7XeWDQOrm3Aqcayrehg%3D" alt="Opera 12">
+                <div class="gallery-caption">Opera 12</div>
+            </div>
+            <div class="gallery-card card-13" onclick="openImageModal('https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/18ae2645435d48e988cb053611e2a8a9.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=E8Q1m7tRZl2HmNP1iHtRClC5%2F3Y%3D')">
+                <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/18ae2645435d48e988cb053611e2a8a9.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=E8Q1m7tRZl2HmNP1iHtRClC5%2F3Y%3D" alt="Opera 13">
+                <div class="gallery-caption">Opera 13</div>
+            </div>
+            <div class="gallery-card card-14" onclick="openImageModal('https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/dcc764029f0a4274925f85a0102d018d.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=QL3crlDz4K5QbJibnJTVOka%2F8Dk%3D')">
+                <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/dcc764029f0a4274925f85a0102d018d.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=QL3crlDz4K5QbJibnJTVOka%2F8Dk%3D" alt="Opera 14">
+                <div class="gallery-caption">Opera 14</div>
+            </div>
+            <!-- 新增第15张作品 -->
+            <div class="gallery-card card-15" onclick="openImageModal('https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/c3534c63fab64bfd86b5914811fbd80b.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=2mhMwHwGK%2FxdLaQenntk65Q1HZQ%3D')">
+                <img src="https://p11-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/c3534c63fab64bfd86b5914811fbd80b.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=2mhMwHwGK%2FxdLaQenntk65Q1HZQ%3D" alt="Opera 15">
+                <div class="gallery-caption">Opera 15</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于页 - 个人照片替换为字节CDN格式链接 -->
+    <section id="about-section" class="about-section">
+        <div class="about-image-container">
+            <img src="https://p3-flow-imagex-download-sign.byteimg.com/tos-cn-i-a9rns2rl98/74b073e597464482ba94a086f95f18eb.JPG~tplv-a9rns2rl98-24:720:720.image?lk3s=8e244e95&rcl=202602221859412092042B2488878077FA&rrcfp=8a172a1a&x-expires=1772362781&x-signature=AQiRWLkOSvhTsFaOmJUWNYp8VP4%3D" alt="Foto personale" class="about-image">
+        </div>
+        
+        <div class="about-content">
+            <h2 class="about-title">Chi Sono</h2>
+            
+            <div class="personal-details">
+                <p><strong>Sesso</strong> <span>Femminile</span></p>
+                <p><strong>Anno di nascita</strong> <span>2001</span></p>
+                <p><strong>Luogo di nascita</strong> <span>Anhui, Cina</span></p>
+                <p><strong>Residenza attuale</strong> <span>Milano, Italia</span></p>
+            </div>
+            
+            <div class="art-statement">
+                <p>Le mie opere hanno come soggetto principale la figura umana e si ispirano alla ricerca visiva di alcuni fotografi contemporanei che indagano il corpo come struttura e presenza.</p>
+                <p>In alcune immagini il corpo appare frammentato, quasi lacerato e scomposto in parti che perdono la loro unità originaria; in altre, invece, rimane integro, stabile, riconoscibile.</p>
+                <p>Questa alternanza non è casuale: la frammentazione mette in evidenza la vulnerabilità e la possibilità di trasformazione, mentre l’integrità afferma la continuità e la resistenza della forma.</p>
+                <p>Attraverso questo dialogo tra corpo distrutto e corpo intero, il mio lavoro esplora il confine tra perdita e ricostruzione, tra identità e mutamento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 模态框 -->
+    <div class="image-modal" id="imageModal">
+        <span class="modal-close" onclick="closeImageModal()">&times;</span>
+        <img class="modal-image" id="modalImageSrc">
+    </div>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // 平滑滚动到指定区域
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // 打开图片模态框
+        function openImageModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImageSrc');
+            
+            modalImg.src = imageSrc;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭图片模态框
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeImageModal();
+            }
+        }
+    </script>
+</body>
+</html>
